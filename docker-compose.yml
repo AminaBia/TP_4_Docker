@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  broker:
+    image: eclipse-mosquitto
+    container_name: broker
+    ports:
+      - "1883:1883"
+    command: mosquitto -c /mosquitto-no-auth.conf
+
+  sensor:
+    build: ./sensor
+    container_name: sensor
+    depends_on:
+      - broker
+
+  server:
+    build: ./server
+    container_name: server
+    depends_on:
+      - broker
